@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { sections } from '../sections';
+import ThemeToggle from './ThemeToggle';
 
 const Navbar = ({ active }: { active: number }) => {
   const linksRef = useRef<HTMLDivElement>(null);
@@ -29,6 +30,7 @@ const Navbar = ({ active }: { active: number }) => {
           </a>
         ))}
       </div>
+      <ThemeToggle />
     </nav>
   );
 };
