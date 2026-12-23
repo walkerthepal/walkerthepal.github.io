@@ -1,56 +1,78 @@
-import { useState } from 'react';
-import papayaTree from '../assets/artwork/papaya_tree.png';
-import papayaTreeBW from '../assets/artwork/papaya_tree_black&white.png';
-import purple from '../assets/artwork/Purple.png';
-import clump from '../assets/artwork/clump.png';
-import jupiter from '../assets/artwork/jupitar_final.png';
-import whiteFlower from '../assets/artwork/white_flower_edit_1.png';
-import purpleSpike from '../assets/artwork/purlpe_spike_2.png';
-import bliss from '../assets/artwork/bliss_final_4.png';
-import passion from '../assets/artwork/passion.png';
-import './Artwork.css';
+import { useEffect, useRef, useState } from 'react';
+
+const thumbs = import.meta.glob<string>('../assets/artwork-web/*-thumb.webp', {
+  eager: true, query: '?url', import: 'default',
+});
+const fulls = import.meta.glob<string>('../assets/artwork-web/*-full.webp', {
+  eager: true, query: '?url', import: 'default',
+});
+
+const pieces = [
+  { file: 'passion', title: 'Passion' },
+  { file: 'papaya-tree', title: 'Papaya Tree' },
+  { file: 'papaya-tree-bw', title: 'Papaya Tree (B&W)' },
+  { file: 'purple', title: 'Purple' },
+  { file: 'clump', title: 'Clump' },
+  { file: 'jupiter', title: 'Jupiter' },
+  { file: 'white-flower', title: 'White Flower' },
+  { file: 'purple-spike', title: 'Purple Spike' },
+  { file: 'bliss', title: 'Bliss' },
+].map(({ file, title }) => ({
+  title,
+  thumb: thumbs[`../assets/artwork-web/${file}-thumb.webp`],
+  full: fulls[`../assets/artwork-web/${file}-full.webp`],
+}));
 
 const Artwork = () => {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selected, setSelected] = useState<(typeof pieces)[number] | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const artwork = [
-    { src: passion, title: 'Passion' },
-    { src: papayaTree, title: 'Papaya Tree' },
-    { src: papayaTreeBW, title: 'Papaya Tree (B&W)' },
-    { src: purple, title: 'Purple' },
-    { src: clump, title: 'Clump' },
-    { src: jupiter, title: 'Jupiter' },
-    { src: whiteFlower, title: 'White Flower' },
-    { src: purpleSpike, title: 'Purple Spike' },
-    { src: bliss, title: 'Bliss' },
-  ];
+  useEffect(() => {
+    if (selected) dialogRef.current?.showModal();
+  }, [selected]);
 
   return (
-    <div className="artwork-page">
-      <h1>Artwork</h1>
-      <div className="gallery">
-        {artwork.map((piece, index) => (
-          <div 
-            key={index} 
-            className="gallery-item"
-            onClick={() => setSelectedImage(piece.src)}
+    <section id="artwork">
+      <h2>Artwork</h2>
+      <p className="card section-intro">
+        Made with the pixelsort Python project and GIMP, 2022 – 2025.
+      </p>
+      <div className="grid">
+        {pieces.map((piece) => (
+          <button
+            key={piece.title}
+            type="button"
+            className="card gallery-item"
+            onClick={() => setSelected(piece)}
           >
-            <img src={piece.src} alt={piece.title} />
-            <h3>{piece.title}</h3>
-          </div>
+            <img src={piece.thumb} alt="" width={640} height={640} loading="lazy" decoding="async" />
+            <span>{piece.title}</span>
+          </button>
         ))}
       </div>
 
-      {selectedImage && (
-        <div className="modal" onClick={() => setSelectedImage(null)}>
-          <div className="modal-content">
-            <img src={selectedImage} alt="Selected artwork" />
-            <button className="close-button" onClick={() => setSelectedImage(null)}>×</button>
-          </div>
-        </div>
-      )}
-    </div>
+      {/* Escape closes the dialog natively; clicking anywhere closes it too. */}
+      <dialog
+        ref={dialogRef}
+        className="lightbox"
+        aria-label={selected?.title}
+        onClick={() => dialogRef.current?.close()}
+        onClose={() => setSelected(null)}
+      >
+        {selected && (
+          <>
+            {/* The cached thumbnail shows instantly while the full image loads. */}
+            <img
+              src={selected.full}
+              alt={selected.title}
+              style={{ backgroundImage: `url("${selected.thumb}")` }}
+            />
+            <button type="button" className="close-button" aria-label="Close">×</button>
+          </>
+        )}
+      </dialog>
+    </section>
   );
 };
 
-export default Artwork; 
+export default Artwork;

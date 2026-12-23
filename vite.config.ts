@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/my_website/', // Replace with your repository name
+  base: '/', // Served from the root of walkerthepal.github.io
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

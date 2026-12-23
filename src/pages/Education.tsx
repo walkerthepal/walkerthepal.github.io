@@ -1,32 +1,25 @@
-import './Education.css';
-
-const Education = () => {
-  return (
-    <div className="education-page">
-      <div className="education-header">
-        <h1>Education</h1>
-      </div>
-      <div className="education-section">
-        <div className="education-item">
-          <div className="education-header">
-            <h2>M.S. Computer Science</h2>
-            <span className="school">Georgia Institute of Technology, Atlanta, GA </span>
-            <span className="year">2024 - Current, </span>
-            <span className="gpa">GPA: 3.7</span>
-          </div>
-        </div>
-
-        <div className="education-item">
-          <div className="education-header">
-            <h2>B.S. Environmental Sciences and Urban Planning</h2>
-            <span className="school">Florida State University, Tallahassee, FL </span>
-            <span className="year">2016 - 2019, </span>
-            <span className="gpa">GPA: 3.45</span>
-          </div>
-        </div>
-      </div>
+const Education = () => (
+  <section id="education">
+    <h2>Education</h2>
+    <div className="stack">
+      <article className="card">
+        <header className="entry-header">
+          <h3>M.S. Computer Science</h3>
+          <span className="dates">January 2024 – Expected December 2027</span>
+          <p className="organization">Georgia Institute of Technology · GPA 3.7</p>
+        </header>
+        <p>Focused on distributed systems and networking.</p>
+      </article>
+      <article className="card">
+        <header className="entry-header">
+          <h3>B.S. Environmental Sciences</h3>
+          <span className="dates">2016 – 2019</span>
+          <p className="organization">Florida State University · GPA 3.5</p>
+        </header>
+        <p>Minor in Urban Planning.</p>
+      </article>
     </div>
-  );
-};
+  </section>
+);
 
-export default Education; 
+export default Education;

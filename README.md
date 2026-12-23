@@ -56,3 +56,7 @@ export default tseslint.config({
 To depoly site changs to gh-pages branch:
 
 ```npm run deploy```
+
+Artwork originals live in `src/assets/artwork`. The site serves smaller WebP copies; after adding a piece, list it in `scripts/optimize_artwork.py` and run (needs Pillow):
+
+```python3 scripts/optimize_artwork.py```

@@ -1,98 +1,33 @@
-import { Link } from 'react-scroll';
-import './Navbar.css';
+import { useEffect, useRef } from 'react';
+import { sections } from '../sections';
 
-const Navbar = () => {
+const Navbar = ({ active }: { active: number }) => {
+  const linksRef = useRef<HTMLDivElement>(null);
+
+  // On narrow screens the links scroll sideways; keep the active one in view.
+  useEffect(() => {
+    const links = linksRef.current;
+    const link = links?.children[active] as HTMLElement | undefined;
+    if (!links || !link) return;
+    links.scrollTo({
+      left: link.offsetLeft - (links.clientWidth - link.offsetWidth) / 2,
+    });
+  }, [active]);
+
   return (
-    <nav className="navbar">
-      <div className="navbar-brand">
-        <Link
-          to="home"
-          smooth={true}
-          duration={500}
-          offset={-80}
-          className="navbar-brand-link"
-        >
-          Walker Phillips
-        </Link>
-      </div>
-      <div className="navbar-links">
-        <Link
-          to="home"
-          smooth={true}
-          duration={500}
-          offset={-80}
-          spy={true}
-          activeClass="active"
-          className="nav-link"
-        >
-          Home
-        </Link>
-        <Link
-          to="about"
-          smooth={true}
-          duration={500}
-          offset={-80}
-          spy={true}
-          activeClass="active"
-          className="nav-link"
-        >
-          About
-        </Link>
-        <Link
-          to="experience"
-          smooth={true}
-          duration={500}
-          offset={-80}
-          spy={true}
-          activeClass="active"
-          className="nav-link"
-        >
-          Experience
-        </Link>
-        <Link
-          to="education"
-          smooth={true}
-          duration={500}
-          offset={-80}
-          spy={true}
-          activeClass="active"
-          className="nav-link"
-        >
-          Education
-        </Link>
-        <Link
-          to="projects"
-          smooth={true}
-          duration={500}
-          offset={-80}
-          spy={true}
-          activeClass="active"
-          className="nav-link"
-        >
-          Projects
-        </Link>
-        <Link
-          to="technical-skills"
-          smooth={true}
-          duration={500}
-          offset={-80}
-          spy={true}
-          activeClass="active"
-          className="nav-link"
-        >
-          Skills
-        </Link>
-        <Link
-          to="artwork"
-          smooth={true}
-          duration={500}
-          offset={-80}
-          spy={true}
-          activeClass="active"
-          className="nav-link"
-        >
-          Artwork
-        </Link>
+    <nav className="navbar" aria-label="Main">
+      <a href="#home" className="navbar-brand">Walker Phillips</a>
+      <div className="navbar-links" ref={linksRef}>
+        {sections.map(({ id, label }, index) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className="nav-link"
+            aria-current={index === active ? 'true' : undefined}
+          >
+            {label}
+          </a>
+        ))}
       </div>
     </nav>
   );
