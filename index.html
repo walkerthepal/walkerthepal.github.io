@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/assets/gramaphone_logo-Bn0XFMnE.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
+    <script>
+      // Set the theme before first paint so the page never flashes the wrong one.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved : dark ? 'dark' : 'light';
+      })();
+    </script>
     <title>Walker Phillips | Data &amp; Backend Engineer</title>
     <meta
       name="description"
@@ -12,8 +22,8 @@
     />
     <link rel="preload" as="image" type="image/webp" href="/assets/jupiter-thumb-CbQpihPe.webp" />
     <link rel="preload" as="image" type="image/webp" href="/assets/papaya-tree-bw-bg-Blyl27-Y.webp" />
-    <script type="module" crossorigin src="/assets/index-CDbfL8P0.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-C6rZErFL.css">
+    <script type="module" crossorigin src="/assets/index-Co9Ld-fe.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-PRk4Tupw.css">
   </head>
   <body>
     <div id="root"></div>
